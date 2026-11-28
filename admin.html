@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Admin | Timeless Treasures</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f6f7f9;color:#1a1a1a;font-family:Arial,sans-serif;padding-bottom:80px}
+a{color:#4b080b;text-decoration:none}
+.login-box{max-width:400px;margin:40px 16px;padding:28px;background:#fff;border-radius:16px;text-align:center;box-shadow:0 5px 20px rgba(0,0,0,.08)}
+.login-box h2{color:#4b080b;font-family:Georgia} .login-box input{width:100%;padding:14px;margin:10px 0;border:1px solid #e5e5e5;border-radius:10px;font-size:16px}
+.login-box button{width:100%;background:#4b080b;color:#fff;border:0;padding:14px;border-radius:20px;cursor:pointer;font-weight:700;font-size:16px}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:230px;background:#fff;padding:22px 16px;position:sticky;top:0;height:100vh;border-right:1px solid #eee;flex-shrink:0}
+.sidebar h2{font-family:Georgia;color:#4b080b;margin:0 0 5px;font-size:22px}
+.sidebar small{color:#888} .menu{margin-top:28px;display:flex;flex-direction:column;gap:6px}
+.menu button{border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:10px;cursor:pointer;font-size:14px;color:#333}
+.menu button.active,.menu button:hover{background:#4b080b;color:#fff}
+.main{flex:1;padding:22px;min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:14px 18px;border-radius:14px;gap:10px}
+.topbar b{font-size:18px;word-break:break-all} .topbar span{color:#888;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+.card{background:#fff;padding:18px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+.card small{color:#888} .card h3{margin:6px 0 0;font-size:26px}
+.panel{background:#fff;padding:20px;border-radius:14px;margin-top:14px;overflow:hidden}
+.panel h3{margin-top:0}
+label{font-size:13px;font-weight:700;color:#4b080b;display:block;margin-top:12px}
+input{width:100%;padding:12px;margin:6px 0;border:1px solid #e5e5e5;border-radius:10px;font-size:16px}
+.btn{background:#4b080b;color:#fff;border:0;padding:12px 18px;border-radius:20px;cursor:pointer;font-weight:700;font-size:15px}
+.btn-grey{background:#888} .btn-red{background:#c1272d}
+.upload-box{border:2px dashed #d7b995;border-radius:14px;padding:18px;text-align:center;background:#fff8ee;margin-top:6px;cursor:pointer}
+.upload-box img{width:110px;height:110px;object-fit:cover;border-radius:12px;display:none;margin:10px auto}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;min-width:520px} th{text-align:left;color:#888;font-size:12px;padding:10px;border-bottom:1px solid #eee} td{padding:10px;border-bottom:1px solid #f0f0f0;vertical-align:middle}
+td img{width:48px;height:48px;object-fit:cover;border-radius:10px}
+.badge{background:#e8f5e9;color:#2e7d32;padding:5px 10px;border-radius:20px;font-size:12px;white-space:nowrap}
+.hamburger{display:none;font-size:24px;background:none;border:0;cursor:pointer}
+.bottom-nav{display:none}
+@media(max-width:768px){
+  body{padding-bottom:75px}
+  .sidebar{display:none}
+  .sidebar.open{display:block;position:fixed;left:0;top:0;z-index:99;width:260px;box-shadow:0 0 30px rgba(0,0,0,.3)}
+  .hamburger{display:block}
+  .main{padding:12px}
+  .topbar{padding:12px} .topbar b{font-size:16px}
+  .cards{grid-template-columns:1fr;gap:10px}
+  .panel{padding:14px}
+  .btn{width:100%;margin:5px 0;padding:14px}
+  td .btn{width:auto;padding:9px 14px;font-size:13px}
+  .bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eee;z-index:100;padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+  .bottom-nav button{flex:1;border:0;background:transparent;padding:8px 2px;font-size:12px;cursor:pointer;color:#666}
+  .bottom-nav button.active{color:#4b080b;font-weight:700}
+  .bottom-nav button span{display:block;font-size:20px}
+}
+</style>
+</head>
+<body>
+
+<div id="loginScreen" class="login-box">
+  <h2>🔒 Admin Login</h2><p>Timeless Treasures - Staff Only</p>
+  <input id="adminEmail" type="email" placeholder="Admin Email">
+  <input id="adminPassword" type="password" placeholder="Admin Password">
+  <button id="loginBtn">Login</button>
+  <p id="loginError" style="color:red;font-size:13px;display:none"></p><br><a href="index.html" onclick="return goToWebsiteLink(event)">← Back to Website</a>
+</div>
+
+<div id="adminContent" style="display:none">
+<div class="layout">
+  <div class="sidebar" id="sidebar">
+    <h2>Timeless Treasures</h2><small>Admin Dashboard</small>
+    <div class="menu">
+      <button class="active" onclick="showTab('dashboard',this)">📊 Dashboard</button>
+      <button onclick="showTab('products',this)">🛍️ Products</button>
+      <button onclick="showTab('add',this)">➕ Add Product</button>
+      <button onclick="goToWebsite()">🌐 View Website</button>
+    </div>
+    <button class="btn btn-red" id="logoutBtn" style="width:100%;margin-top:30px">Logout</button>
+  </div>
+  <div class="main">
+    <div class="topbar"><button class="hamburger" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button><div><b id="welcomeText">Welcome Admin!</b><br><span>Manage your shop - changes go live immediately</span></div><span>👤 Admin</span></div>
+
+    <div id="tab-dashboard">
+      <div class="cards">
+        <div class="card"><small>Total Products</small><h3 id="statProducts">0</h3><small>🟢 Live on website</small></div>
+        <div class="card"><small>Total Stock Value</small><h3 id="statValue">R0</h3><small>Sum of all prices</small></div>
+        <div class="card"><small>Total Reviews</small><h3 id="statReviews">0</h3><small>Across all products</small></div>
+      </div>
+      <div class="panel"><h3>Top Selling Products</h3><div id="topList">Loading...</div></div>
+    </div>
+
+    <div id="tab-products" style="display:none">
+      <div class="panel"><h3>All Products</h3><div class="table-wrap"><table><thead><tr><th>Product</th><th>Price</th><th>Status</th><th>Action</th></tr></thead><tbody id="adminList"><tr><td colspan="4">Loading...</td></tr></tbody></table></div></div>
+    </div>
+
+    <div id="tab-add" style="display:none">
+      <div class="panel">
+        <h3 id="formTitle">Add New Product</h3>
+        <input type="hidden" id="editId">
+        <label>Product Name</label><input id="pName" placeholder="e.g. Beaded Shoes">
+        <label>Price (R)</label><input id="pPrice" type="number" inputmode="numeric" placeholder="e.g. 300">
+        <label>Product Photo</label>
+        <div class="upload-box" onclick="document.getElementById('pImageFile').click()">
+          <div>📷 Tap to choose photo from phone</div>
+          <img id="preview"><div id="uploadStatus" style="font-size:13px;color:#4b080b"></div>
+          <input id="pImageFile" type="file" accept="image/*" style="display:none">
+        </div>
+        <input id="pImage" type="hidden">
+        <label>Reviews</label><input id="pReviews" type="number" inputmode="numeric" placeholder="e.g. 10">
+        <br><br><button class="btn" id="saveBtn">Save Product</button>
+        <button class="btn btn-grey" id="clearBtn">Clear</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <button class="active" onclick="showTab('dashboard',this)"><span>📊</span>Dashboard</button>
+  <button onclick="showTab('products',this)"><span>🛍️</span>Products</button>
+  <button onclick="showTab('add',this)"><span>➕</span>Add</button>
+  <button onclick="goToWebsite()"><span>🌐</span>Website</button>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://xriquioxhqoeyfourrub.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Nm1DVT5bb_knOjP5RhWKxw_fF4ugu40";
+let client=null; try{client=supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}catch(e){}
+function showError(m){const e=document.getElementById('loginError');e.textContent=m;e.style.display='block'}
+function showAdmin(u){document.getElementById('loginScreen').style.display='none';document.getElementById('adminContent').style.display='block';document.getElementById('welcomeText').textContent='Welcome, '+(u?.email||'Admin')+'!';loadAdmin()}
+function showLogin(){document.getElementById('loginScreen').style.display='block';document.getElementById('adminContent').style.display='none'}
+if(client){client.auth.getSession().then(({data})=>{if(data.session)showAdmin(data.session.user);else showLogin()})}else showLogin();
+document.getElementById('loginBtn').onclick=async()=>{const email=document.getElementById('adminEmail').value.trim(),password=document.getElementById('adminPassword').value;if(!email||!password)return showError('Please enter email and password');const{data,error}=await client.auth.signInWithPassword({email,password});if(error)return showError('Wrong email or password. ('+error.message+')');showAdmin(data.user)};
+document.getElementById('logoutBtn').onclick=async()=>{if(client)await client.auth.signOut();location.reload()};
+async function goToWebsite(){ if(client) await client.auth.signOut(); location.href='index.html'; }
+function goToWebsiteLink(e){ e.preventDefault(); goToWebsite(); return false; }
+function showTab(name,btn){['dashboard','products','add'].forEach(t=>document.getElementById('tab-'+t).style.display=t===name?'block':'none');document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
+function clearForm(){['editId','pName','pPrice','pImage','pReviews'].forEach(id=>document.getElementById(id).value='');document.getElementById('pImageFile').value='';const p=document.getElementById('preview');p.src='';p.style.display='none';document.getElementById('uploadStatus').textContent='';document.getElementById('formTitle').textContent='Add New Product'}
+document.getElementById('clearBtn').onclick=()=>clearForm();
+document.getElementById('pImageFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;document.getElementById('uploadStatus').textContent='Preparing photo... please wait';const reader=new FileReader();reader.onload=ev=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const m=800;let w=img.width,h=img.height;if(w>m){h=h*m/w;w=m}if(h>m){w=w*m/h;h=m}c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);const b=c.toDataURL('image/jpeg',0.8);document.getElementById('pImage').value=b;const p=document.getElementById('preview');p.src=b;p.style.display='block';document.getElementById('uploadStatus').textContent='✅ Photo ready - now click Save Product'};img.src=ev.target.result};reader.readAsDataURL(file)});
+async function loadAdmin(){if(!client)return;const{data,error}=await client.from('products').select('*').order('id');if(error)return;const list=data||[];document.getElementById('statProducts').textContent=list.length;document.getElementById('statValue').textContent='R'+list.reduce((s,p)=>s+Number(p.price||0),0);document.getElementById('statReviews').textContent=list.reduce((s,p)=>s+Number(p.reviews||0),0);document.getElementById('topList').innerHTML=list.slice(0,3).map(p=>`<div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0f0f0"><img src="${p.image||''}" style="width:48px;height:48px;object-fit:cover;border-radius:10px" onerror="this.style.display='none'"><b style="flex:1">${p.name}</b><span>R${p.price}</span></div>`).join('')||'No products yet';document.getElementById('adminList').innerHTML=list.map(p=>`<tr><td><div style="display:flex;gap:10px;align-items:center"><img src="${p.image||''}" onerror="this.style.display='none'"><b>${p.name}</b></div></td><td>R${p.price}</td><td><span class="badge">● Active</span></td><td style="white-space:nowrap"><button class="btn" onclick="editProduct(${p.id},'${String(p.name).replace(/'/g,"")}',${p.price},${p.reviews||0})">Edit</button> <button class="btn btn-red" onclick="deleteProduct(${p.id})">Delete</button></td></tr>`).join('')||'<tr><td colspan="4">No products yet</td></tr>'}
+window.editProduct=async(id,name,price,reviews)=>{const{data}=await client.from('products').select('*').eq('id',id).single();const full=data?data.image:'';document.getElementById('editId').value=id;document.getElementById('pName').value=name;document.getElementById('pPrice').value=price;document.getElementById('pImage').value=full;document.getElementById('pReviews').value=reviews;document.getElementById('formTitle').textContent='Edit Product';const p=document.getElementById('preview');if(full){p.src=full;p.style.display='block';document.getElementById('uploadStatus').textContent='✅ Keeping existing photo'}showTab('add',document.querySelectorAll('.bottom-nav button')[2]);window.scrollTo({top:0,behavior:'smooth'})};
+window.deleteProduct=async id=>{if(!confirm('Delete this product?'))return;await client.from('products').delete().eq('id',id);loadAdmin()};
+document.getElementById('saveBtn').onclick=async()=>{const id=document.getElementById('editId').value;const payload={name:document.getElementById('pName').value.trim(),price:Number(document.getElementById('pPrice').value),image:document.getElementById('pImage').value.trim(),reviews:Number(document.getElementById('pReviews').value||0),rating:5};if(!payload.name||!payload.price)return alert('Add name and price');if(!payload.image)return alert('Please choose a photo first');document.getElementById('saveBtn').textContent='Saving...';let res;if(id)res=await client.from('products').update(payload).eq('id',id);else res=await client.from('products').insert(payload);document.getElementById('saveBtn').textContent='Save Product';if(res.error)return alert('Error: '+res.error.message);alert('Saved! Live on website now.');clearForm();loadAdmin();showTab('products',document.querySelectorAll('.bottom-nav button')[1])};
+</script>
+</body>
+</html>

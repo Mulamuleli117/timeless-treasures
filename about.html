@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover the story behind Timeless Treasures and explore our handmade African-inspired accessories.">
+  <title>About Us | Timeless Treasures</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .about-page { background: #fffdf8; color: #30272a; }
+    .about-hero {
+      padding: 82px 7% 76px;
+      text-align: center;
+      color: #fffaf1;
+      background: linear-gradient(120deg, rgba(48,39,42,.88), rgba(117,99,107,.82)),
+                  url("images/about-hero.jpg") center/cover no-repeat;
+    }
+    .about-eyebrow {
+      color: #e4c77e;
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      font: 700 11px Arial, sans-serif;
+    }
+    .about-hero h1 {
+      margin: 16px 0;
+      font-size: clamp(38px, 6vw, 68px);
+      line-height: 1.05;
+      font-style: italic;
+      font-weight: 500;
+    }
+    .about-hero p {
+      max-width: 720px;
+      margin: 0 auto;
+      color: #f3eae0;
+      font-size: 17px;
+      line-height: 1.8;
+    }
+    .about-story {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 76px 6%;
+      display: grid;
+      grid-template-columns: .95fr 1.2fr;
+      align-items: center;
+      gap: 54px;
+    }
+    .about-story-image {
+      min-height: 450px;
+      background: #e8ddce url("gallery/owner.webp") center/cover no-repeat;
+      box-shadow: 14px 14px 0 #eee6d9;
+    }
+    .about-story-copy h2, .about-gallery-heading h2 {
+      margin: 12px 0 18px;
+      font-size: clamp(31px, 4vw, 45px);
+      font-style: italic;
+      font-weight: 500;
+    }
+    .about-story-copy p {
+      margin: 0 0 15px;
+      color: #75696a;
+      font-size: 16px;
+      line-height: 1.9;
+    }
+    .about-gallery-section {
+      padding: 72px 5.5% 86px;
+      background: #f8f5ed;
+    }
+    .about-gallery-heading { text-align: center; margin: 0 auto 36px; }
+    .about-gallery-heading p {
+      max-width: 650px;
+      margin: 0 auto;
+      color: #75696a;
+      line-height: 1.75;
+    }
+    .about-gallery {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 17px;
+    }
+    .about-gallery figure {
+      position: relative;
+      margin: 0;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #e5dbcc;
+      border: 5px solid #fff;
+      box-shadow: 0 5px 18px rgba(48,39,42,.08);
+      cursor: zoom-in;
+    }
+    .about-gallery img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .4s ease;
+    }
+    .about-gallery figure:hover img { transform: scale(1.06); }
+    .about-gallery figcaption {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 25px 10px 12px;
+      color: #fff;
+      font: 12px Arial, sans-serif;
+      letter-spacing: .04em;
+      background: linear-gradient(transparent, rgba(25,20,20,.68));
+    }
+    .about-quote {
+      padding: 60px 7%;
+      text-align: center;
+      background: #fffdf8;
+      color: #75636b;
+      font-size: clamp(22px, 3vw, 33px);
+      font-style: italic;
+      line-height: 1.5;
+    }
+    .about-lightbox {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      padding: 28px;
+      align-items: center;
+      justify-content: center;
+      background: rgba(20,16,18,.94);
+    }
+    .about-lightbox.open { display: flex; }
+    .about-lightbox img {
+      max-width: min(92vw, 1100px);
+      max-height: 85vh;
+      object-fit: contain;
+    }
+    .about-lightbox button {
+      position: absolute;
+      top: 14px;
+      right: 24px;
+      border: 0;
+      background: transparent;
+      color: #fff;
+      font-size: 40px;
+      cursor: pointer;
+    }
+    @media (max-width: 950px) {
+      .about-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .about-story { gap: 32px; }
+    }
+    @media (max-width: 700px) {
+      .about-hero { padding: 62px 7%; }
+      .about-hero p { font-size: 15px; }
+      .about-story { grid-template-columns: 1fr; padding: 55px 6%; }
+      .about-story-image { min-height: 460px; }
+      .about-gallery-section { padding: 55px 5%; }
+      .about-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+      .about-gallery figure { border-width: 3px; }
+    }
+  </style>
+</head>
+<body class="about-page">
+
+  <div class="topbar">
+    <span class="top-love">♥ Handmade with Love</span>
+    <div class="top-contact">
+      <a href="tel:0725428431">☎ 072 542 8431</a>
+      <a href="mailto:magoshaparossia@gmail.com">✉ magoshaparossia@gmail.com</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Timeless Treasures home">
+      <div><span class="brand-name">Timeless<br>Treasures</span><small>BEAUTY • CULTURE • CRAFTSMANSHIP</small></div>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav" id="mainNav">
+      <a href="index.html#home">Home</a>
+      <a href="index.html#products">Shop <span>⌄</span></a>
+      <a class="active" href="about.html">About Us</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <form class="search" id="searchForm" role="search" action="index.html#products">
+      <input id="searchInput" name="search" type="search" placeholder="Search products..." aria-label="Search products">
+      <button aria-label="Search">⌕</button>
+    </form>
+    <a class="header-icon account-icon" href="index.html#contact" aria-label="Contact us">♙</a>
+    <a class="header-icon cart-trigger" href="index.html#products" aria-label="View shopping products">🛒</a>
+  </header>
+
+  <main>
+    <section class="about-hero">
+      <div class="about-eyebrow">The story behind every creation</div>
+      <h1>About Timeless Treasures</h1>
+      <p>Celebrating beauty, culture and creativity through thoughtfully crafted pieces. Every creation carries a story, and we are happy to share ours with you.</p>
+    </section>
+
+    <section class="about-story">
+      <div class="about-story-image" role="img" aria-label="Timeless Treasures craftsmanship"></div>
+      <div class="about-story-copy">
+        <div class="about-eyebrow">Our journey</div>
+        <h2>A little about us</h2>
+        <p>We create beautiful handmade African accessories that celebrate our culture, style and uniqueness. We believe accessories are more than finishing touches — they can express personality, preserve culture and create meaningful memories.</p>
+        <p>Our pieces are made with care and attention to detail. From the first idea to the finished design, our aim is to bring you unique, quality and affordable accessories that you can treasure.</p>
+        <p>Thank you for supporting our journey and being part of the Timeless Treasures story.</p>
+      </div>
+    </section>
+
+    <section class="about-gallery-section" id="gallery">
+      <div class="about-gallery-heading">
+        <div class="about-eyebrow">Moments, people & creations</div>
+        <h2>Our Gallery</h2>
+        <p>Explore our work, inspirations and special moments. Select any picture to view it larger.</p>
+      </div>
+      <div class="about-gallery">
+        <figure><img src="gallery/1.webp" alt="Timeless Treasures gallery picture 1" loading="lazy"></figure>
+        <figure><img src="gallery/2.webp" alt="Timeless Treasures gallery picture 2" loading="lazy"></figure>
+        <figure><img src="gallery/3.webp" alt="Timeless Treasures gallery picture 3" loading="lazy"></figure>
+        <figure><img src="gallery/4.webp" alt="Timeless Treasures gallery picture 4" loading="lazy"></figure>
+        <figure><img src="gallery/5.webp" alt="Timeless Treasures gallery picture 5" loading="lazy"></figure>
+        <figure><img src="gallery/6.webp" alt="Timeless Treasures gallery picture 6" loading="lazy"></figure>
+        <figure><img src="gallery/7.webp" alt="Timeless Treasures gallery picture 7" loading="lazy"></figure>
+        <figure><img src="gallery/8.webp" alt="Timeless Treasures gallery picture 8" loading="lazy"></figure>
+        <figure><img src="images/New folder/9.jpg" alt="Timeless Treasures gallery picture 9" loading="lazy"></figure>
+        <figure><img src="images/New folder/10.jpg" alt="Timeless Treasures gallery picture 10" loading="lazy"></figure>
+        <figure><img src="images/New folder/11.jpg" alt="Timeless Treasures gallery picture 11" loading="lazy"></figure>
+        <figure><img src="images/New folder/12.jpg" alt="Timeless Treasures gallery picture 12" loading="lazy"></figure>
+        <figure><img src="images/New folder/13.jpg" alt="Timeless Treasures gallery picture 13" loading="lazy"></figure>
+        <figure><img src="images/New folder/14.jpg" alt="Timeless Treasures gallery picture 14" loading="lazy"></figure>
+        <figure><img src="gallery/15.webp" alt="Timeless Treasures gallery picture 15" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <div class="about-quote">“Allow us to be part of your story, our pieces are crafted for every chapter of life.”</div>
+  </main>
+
+  <footer>
+    <div class="footer-main">
+      <div class="socials"><b>Follow Us:</b><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">◎</a><a href="https://www.tiktok.com/@timelesstreasures_31" aria-label="TikTok">♪</a><a href="#" aria-label="YouTube">▶</a></div>
+      <nav><a href="index.html#home">Home</a><a href="index.html#products">Shop</a><a href="about.html">About Us</a><a href="index.html#contact">Contact</a></nav>
+      <form class="newsletter" id="newsletterForm"><label for="emailSignup">Stay Updated</label><input id="emailSignup" type="email" placeholder="Enter your email" required><button>Subscribe</button></form>
+      <div class="footer-admin"><a href="admin.html">Admin Login →</a></div>
+    </div>
+    <div class="copyright">© <span id="year"></span> Timeless Treasures. All Rights Reserved. <span>♥</span></div>
+    <div class="copyright">DESIGNED BY MUSHIANA ML DEV</div>
+  </footer>
+
+  <div class="about-lightbox" id="aboutLightbox" role="dialog" aria-modal="true" aria-label="Enlarged gallery image">
+    <button id="closeAboutLightbox" aria-label="Close image">&times;</button>
+    <img id="aboutLightboxImage" src="" alt="Enlarged gallery picture">
+  </div>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    menuToggle.addEventListener('click', () => {
+      const opened = mainNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', opened);
+      menuToggle.textContent = opened ? '×' : '☰';
+    });
+
+    const lightbox = document.getElementById('aboutLightbox');
+    const lightboxImage = document.getElementById('aboutLightboxImage');
+    document.querySelectorAll('.about-gallery img').forEach((img) => {
+      img.addEventListener('click', () => {
+        lightboxImage.src = img.src;
+        lightboxImage.alt = img.alt;
+        lightbox.classList.add('open');
+      });
+    });
+    function closeAboutLightbox() {
+      lightbox.classList.remove('open');
+      lightboxImage.src = '';
+    }
+    document.getElementById('closeAboutLightbox').addEventListener('click', closeAboutLightbox);
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) closeAboutLightbox();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeAboutLightbox();
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => { e.preventDefault(); alert('Thank you for subscribing!'); e.target.reset(); });
+  </script>
+</body>
+</html>

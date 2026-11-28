@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover handmade African-inspired fashion, jewellery and accessories at Timeless Treasures.">
+  <title>Timeless Treasures | Beauty • Culture • Craftsmanship</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <span class="top-love">♥ Handmade with Love</span>
+    <div class="top-contact">
+      <a href="tel:0725428431">☎ 072 542 8431</a>
+      <a href="mailto:magoshaparossia@gmail.com">✉ magoshaparossia@gmail.com</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Timeless Treasures home">
+      <div><span class="brand-name">Timeless<br>Treasures</span><small>BEAUTY • CULTURE • CRAFTSMANSHIP</small></div>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav" id="mainNav">
+      <a class="active" href="#home">Home</a>
+      <a href="#products">Shop <span>⌄</span></a>
+      <a href="./about.html">About Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <form class="search" id="searchForm" role="search">
+      <input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products">
+      <button aria-label="Search">⌕</button>
+    </form>
+    <a class="header-icon account-icon" href="#contact" aria-label="Contact us">♙</a>
+    <button class="header-icon cart-trigger" id="cartTrigger" aria-label="Open shopping cart">🛒<span id="cartCount">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <h1>Traditional<br><em>Accessories.</em></h1>
+        <div class="ornament"><span></span>◆<span></span></div>
+        <p class="eyebrow">Allow us to be part of your story</p>
+        <p>Our pieces are crafted for every chapter of life.</p>
+        <a class="gold-button" href="#products">Shop our collection <span>→</span></a>
+        <ul class="hero-points"><li>✓ Unique Designs</li><li>✓ Top Quality</li><li>✓ Affordable Prices</li></ul>
+      </div>
+    </section>
+
+    <div class="delivery-strip">
+      <span>🚚 Around Thohoyandou — <b>R30 Delivery</b></span>
+      <span>📦 Outside Thohoyandou — <b>We use Paxi</b></span>
+    </div>
+
+    <section class="section collection-section">
+      <div class="section-heading"><span></span><h2>Our Collections</h2><span></span></div>
+      <div class="category-grid">
+        <a class="category-card" href="#products"><img src="images/Beaded shoes.jpg" alt="Traditional shoes"><span>Traditional<br>Shoes</span><b>Shop Now →</b></a>
+        <a class="category-card" href="#products"><img src="images/Beaded hairbandWhite.jpg" alt="Beaded hairbands"><span>Beaded<br>Hairbands</span><b>Shop Now →</b></a>
+        <a class="category-card" href="#products"><img src="images/Morden Makunda.jpg" alt="Makunda"><span>Makunda</span><b>Shop Now →</b></a>
+        <a class="category-card" href="#products"><img src="images/Apron.jpg" alt="Traditional aprons"><span>Aprons</span><b>Shop Now →</b></a>
+        <a class="category-card" href="#products"><img src="images/brideBroom.png" alt="Bridal accessories"><span>Bride<br>Broom</span><b>Shop Now →</b></a>
+        <a class="category-card" href="#products"><img src="images/Satellite.jpg" alt="Traditional accessories"><span>Satellite</span><b>Shop Now →</b></a>
+      </div>
+    </section>
+
+    <section class="section products-section" id="products">
+      <div class="section-heading"><span></span><h2>Our Products</h2><span></span></div>
+      <p class="section-intro">Explore our handcrafted collection and find something special.</p>
+      <div class="product-tools">
+        <span id="resultCount">Loading products...</span>
+        <select id="sortSelect" aria-label="Sort products">
+          <option value="default">Sort: Featured</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+          <option value="az">Name: A to Z</option>
+        </select>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>No products found. Try another search.</p>
+    </section>
+
+    <section class="bottom-panels">
+      <div class="about-panel">
+        <div class="about-symbol">✦</div>
+        <div><h3>About Timeless Treasures</h3><p>We create beautiful handmade African accessories that celebrate our culture, style and uniqueness.</p>
+          <a href="./about.html" class="dark-button">Learn More →</a></div>
+      </div>
+      <div class="promise-panel">
+        <div><strong>◇</strong><b>Premium<br>Quality</b></div><div><strong>♡</strong><b>Handmade<br>With Love</b></div><div><strong>🚚</strong><b>Nationwide<br>Delivery</b></div>
+      </div>
+      <div class="whatsapp-panel" id="contact">
+        <div class="wa-icon">◉</div><div><h3>Order on WhatsApp</h3><p>Chat with us for quick orders and enquiries.</p><a class="dark-button" id="whatsappLink" href="#">Click to Chat →</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-main">
+      <div class="socials"><b>Follow Us:</b><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">◎</a><a href="https://www.tiktok.com/@timelesstreasures_31" aria-label="TikTok">♪</a><a href="#" aria-label="YouTube">▶</a></div>
+      <nav><a href="#home">Home</a><a href="#products">Shop</a><a href="about.html">About Us</a><a href="#contact">Contact</a></nav>
+      <form class="newsletter" id="newsletterForm"><label for="emailSignup">Stay Updated</label><input id="emailSignup" type="email" placeholder="Enter your email" required><button>Subscribe</button></form>
+      <div class="footer-admin"><a href="admin.html">Admin Login →</a></div>
+    </div>
+    <div class="copyright">© <span id="year"></span> Timeless Treasures. All Rights Reserved. <span>♥</span></div>
+    <div class="copyright">DESIGNED BY MUSHIANA ML DEV</div>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-heading"><h2>Your Cart</h2><button id="closeCart" aria-label="Close cart">✕</button></div>
+    <div id="cartItems" class="cart-items"><p class="cart-empty">Your cart is empty.</p></div>
+    <div class="cart-total"><span>Total</span><strong id="cartTotal">R0.00</strong></div>
+    <button class="checkout-button" id="checkoutButton">Order via WhatsApp</button>
+    <p class="cart-note">You will confirm your order and delivery details on WhatsApp.</p>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
