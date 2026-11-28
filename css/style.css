@@ -124,6 +124,3 @@ footer{background:var(--wine2);color:#fff0dd;border-top:5px double var(--gold)}
 .top-contact a:last-child{display:none}.brand-name{font-size:19px}.category-card{height:155px}.product-image{height:125px}.product-grid{gap:8px}.product-info h3{font-size:12px}.add-button{font-size:11px;padding:8px 5px}}
 
 
-@media (min-width: 1025px) {
-  .menu-toggle { display: none !important; }
-}
