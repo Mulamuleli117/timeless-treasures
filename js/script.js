@@ -170,6 +170,3 @@ renderDeliveryOptions();
 renderProducts();
 updateCart();
 loadProductsFromSupabase();
-
-
-}
