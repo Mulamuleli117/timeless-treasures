@@ -128,3 +128,26 @@ footer{background:var(--wine2);color:#fff0dd;border-top:5px double var(--gold)}
   .hero-copy h1 { font-size: 42px !important; line-height: 1.05 !important; }
   .hero-copy p { font-size: 16px !important; }
 }
+/* FIX: HERO + HAMBURGER FOR PHONE + ROTATED PHONE */
+@media (max-width: 1024px) {
+  .site-header { position: relative !important; flex-wrap: wrap !important; }
+  .menu-toggle { display: block !important; font-size: 30px !important; background: none !important; border: none !important; cursor: pointer !important; color: #4a0e18 !important; order: 2 !important; }
+  .nav { display: none !important; position: absolute !important; top: 100% !important; left: 0 !important; right: 0 !important; background: #f8eedc !important; flex-direction: column !important; padding: 20px !important; gap: 16px !important; z-index: 999 !important; box-shadow: 0 10px 20px rgba(0,0,0,0.15) !important; }
+  .nav.open { display: flex !important; }
+  .search { order: 3 !important; width: 100% !important; margin-top: 10px !important; }
+  .hero { min-height: auto !important; padding: 40px 20px 30px !important; display: block !important; }
+  .hero-copy { width: 100% !important; max-width: 100% !important; }
+  .hero-copy h1 { font-size: 38px !important; line-height: 1.05 !important; }
+  .hero-copy p { font-size: 16px !important; }
+  .hero-points { flex-wrap: wrap !important; gap: 10px !important; }
+}
+
+@media (max-width: 1024px) and (orientation: landscape) {
+  .hero-copy h1 { font-size: 32px !important; }
+  .hero { padding: 25px 20px !important; }
+  .topbar { display: none !important; }
+}
+
+@media (min-width: 1025px) {
+  .menu-toggle { display: none !important; }
+}
