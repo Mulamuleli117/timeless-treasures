@@ -2,22 +2,16 @@ const WHATSAPP_NUMBER = "27671984192";
 const SUPABASE_URL = "https://xriquioxhqoeyfourrub.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Nm1DVT5bb_knOjP5RhWKxw_fF4ugu40";
 
-// SAFE SUPABASE - Will NOT crash if keys are not set yet
 let supabaseClient = null;
 try {
   if (SUPABASE_URL && SUPABASE_URL.startsWith("http") && SUPABASE_KEY && !SUPABASE_KEY.includes("PASTE_YOUR")) {
     supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  } else {
-    console.log("Supabase not set up yet - using CODE_PRODUCTS only");
   }
 } catch(e) {
   console.log("Supabase init failed, using CODE_PRODUCTS only", e);
   supabaseClient = null;
 }
 
-// ====================================================
-// FOR YOU (MUSHIANA) - ADD PRODUCTS HERE VIA CODE
-// ====================================================
 const CODE_PRODUCTS = [
   { name: "Satellite", price: 350, image: "images/Satellite.jpg", reviews: 12, rating: 5 },
   { name: "Bridal Shawl", price: 450, image: "images/New folder/Bridal shawl.jpeg", reviews: 12, rating: 5 },
@@ -37,7 +31,6 @@ const CODE_PRODUCTS = [
 ];
 
 let PRODUCTS = CODE_PRODUCTS.map((p, i) => ({ id: 1000 + i, ...p, maxQty: p.max_qty }));
-
 let cart = [];
 let selectedDelivery = "thohoyandou";
 const DELIVERY_OPTIONS = {
@@ -54,7 +47,6 @@ const money = amount => new Intl.NumberFormat("en-ZA",{style:"currency",currency
 
 function qtyOptions(max){ let html=""; for(let i=1;i<=max;i++) html+=`<option value="${i}">${i}</option>`; return html; }
 
-// FIXED: No login check anymore - sync works for everyone
 async function syncCodeToSupabase(){
   if(!supabaseClient) return false;
   try{
@@ -161,8 +153,25 @@ document.getElementById("checkoutButton").addEventListener("click", ()=>{
 searchInput.addEventListener("input", renderProducts);
 sortSelect.addEventListener("change", renderProducts);
 document.getElementById("searchForm").addEventListener("submit", e=>{ e.preventDefault(); document.getElementById("products").scrollIntoView({behavior:"smooth"}); });
-document.getElementById("menuToggle").addEventListener("click", ()=>{ const nav=document.getElementById("mainNav"); const opened=nav.classList.toggle("open"); document.getElementById("menuToggle").setAttribute("aria-expanded",String(opened)); });
-document.querySelectorAll("#mainNav a").forEach(l=>l.addEventListener("click", ()=>{ document.getElementById("mainNav").classList.remove("open"); document.getElementById("menuToggle").setAttribute("aria-expanded","false"); }));
+
+// ===== HAMBURGER - ONLY ONE LISTENER - DO NOT DUPLICATE =====
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener("click", () => {
+    const opened = mainNav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(opened));
+    menuToggle.textContent = opened ? "✕" : "☰";
+  });
+  mainNav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      mainNav.classList.remove("open");
+      menuToggle.textContent = "☰";
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
 document.getElementById("whatsappLink").href=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Timeless Treasures, I would like to make an enquiry.")}`;
 document.getElementById("newsletterForm").addEventListener("submit", e=>{ e.preventDefault(); alert("Thank you for subscribing!"); e.target.reset(); });
 document.getElementById("year").textContent=new Date().getFullYear();
