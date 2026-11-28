@@ -17,7 +17,7 @@ body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",san
 .search button{width:45px;border:0;background:var(--wine2);color:white;font-size:25px;cursor:pointer}
 .header-icon{border:0;background:none;color:var(--wine2);font-size:25px;text-decoration:none;position:relative;cursor:pointer;padding:3px}
 .cart-trigger span{position:absolute;right:-6px;top:-5px;background:#a71920;color:#fff;border-radius:50%;font:10px Arial;padding:3px 5px}
-.menu-toggle{display:none;background:none;border:0;font-size:27px;color:var(--wine)}
+.menu-toggle{display:none;background:none;border:0;font-size:27px;color:var(--wine);cursor:pointer}
 .hero{min-height:650px;background:linear-gradient(90deg,#1d090922 0%,#210607dc 48%,#210607e8 100%),url("../images/HEROO.png") center/cover no-repeat;display:flex;justify-content:flex-end;align-items:center;padding:40px 8%;color:#fff3df;position:relative}
 .hero-copy{width:min(600px,58%);position:relative}
 .delivery-strip{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;background:#fff7e6;border-bottom:1px solid #e8d5a8;padding:12px 16px;text-align:center;font-size:14px;color:#333}
@@ -123,4 +123,37 @@ footer{background:var(--wine2);color:#fff0dd;border-top:5px double var(--gold)}
 @media(max-width:380px){
 .top-contact a:last-child{display:none}.brand-name{font-size:19px}.category-card{height:155px}.product-image{height:125px}.product-grid{gap:8px}.product-info h3{font-size:12px}.add-button{font-size:11px;padding:8px 5px}}
 
+/* ===== FIXED: HERO + HAMBURGER FOR ROTATED PHONE / TABLET ===== */
+/* This catches rotated phones: width 721px - 1024px, which old code missed */
+@media(max-width:1024px) and (min-width:721px){
+  .site-header{flex-wrap:wrap;gap:10px;padding:10px 4%}
+  .brand{min-width:0;margin-right:auto}
+  .brand-name{font-size:22px}
+  .menu-toggle{display:block !important;order:3;font-size:30px}
+  .nav{display:none !important;position:absolute;top:100%;left:0;right:0;background:#fff0df;padding:14px 4% 18px;box-shadow:0 8px 12px #0002;flex-direction:column;align-items:stretch;z-index:999}
+  .nav.open{display:flex !important}
+  .nav a{padding:12px 16px}
+  .search{order:4;flex:0 0 100%;max-width:none;display:none}
+  .account-icon{display:none}
+  .hero{min-height:auto !important;padding:30px 5% !important;justify-content:center !important;background-position:35% center}
+  .hero-copy{width:100% !important;max-width:600px !important;background:#260607a8;padding:20px;border-radius:16px}
+  .hero h1{font-size:36px !important;line-height:1.05 !important}
+  .hero-copy>p:not(.eyebrow){font-size:15px !important;max-width:100% !important}
+  .hero-points{position:static !important;display:flex !important;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:12px;line-height:1.4}
+}
 
+/* Rotated phone - short height, hide topbar to save space */
+@media(orientation:landscape) and (max-height:500px){
+  .topbar{display:none !important}
+  .site-header{min-height:60px !important;padding:6px 4% !important}
+  .hero{min-height:auto !important;padding:20px 5% !important}
+  .hero-copy{padding:16px !important}
+  .hero h1{font-size:30px !important}
+  .hero-copy>p:not(.eyebrow){font-size:14px !important}
+  .gold-button{padding:10px 18px !important}
+  .hero-points{margin-top:10px !important}
+}
+
+@media(min-width:1025px){
+  .menu-toggle{display:none !important}
+}
